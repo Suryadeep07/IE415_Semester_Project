@@ -37,9 +37,7 @@ def fuse(odom, obs, first_pose, anchors=None, sig_odom=(0.01, 0.02), sig_marker=
     on = gtsam.noiseModel.Diagonal.Sigmas(np.array([sig_odom[0]] * 3 + [sig_odom[1]] * 3))
     for k in range(n - 1):
         g.add(gtsam.BetweenFactorPose3(_X(k), _X(k + 1), _P(inv_T(odom[k]) @ odom[k + 1]), on))
-    mn = gtsam.noiseModel.Diagonal.Sigmas(np.array([sig_marker[0]] * 3 + [sig_marker[1]] * 3))
-    if robust:  # Huber: big (wrong) detections get down-weighted
-        mn = gtsam.noiseModel.Robust.Create(gtsam.noiseModel.mEstimator.Huber.Create(1.345), mn)
+
     cands = {}
     for k, i, Tcm in obs:
         cands.setdefault(i, []).append(base[k] @ Tcm)
@@ -50,8 +48,16 @@ def fuse(odom, obs, first_pose, anchors=None, sig_odom=(0.01, 0.02), sig_marker=
             g.add(gtsam.PriorFactorPose3(_L(i), _P(anchors[i]), tight))
         else:
             v.insert(_L(i), _P(_init_marker(c)))
+
     for k, i, Tcm in obs:
+        dist_scale = max(1.0, float(np.linalg.norm(Tcm[:3, 3])))
+        mn = gtsam.noiseModel.Diagonal.Sigmas(
+            np.array([sig_marker[0] * dist_scale] * 3 + [sig_marker[1] * dist_scale] * 3)
+        )
+        if robust:
+            mn = gtsam.noiseModel.Robust.Create(gtsam.noiseModel.mEstimator.Huber.Create(1.345), mn)
         g.add(gtsam.BetweenFactorPose3(_X(k), _L(i), _P(Tcm), mn))
+
     p = gtsam.LevenbergMarquardtParams()
     p.setMaxIterations(iters)
     res = gtsam.LevenbergMarquardtOptimizer(g, v, p).optimize()
