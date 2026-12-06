@@ -1,8 +1,8 @@
-numpy
-scipy
-pandas
-matplotlib
+numpy>=1.26,<3
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
 opencv-python>=4.8
-gtsam
-streamlit
-plotly
+gtsam>=4.2,<4.4
+streamlit>=1.32
+plotly>=5.18
