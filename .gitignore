@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+.early.coverage/
+*.mp4
+calib_imgs/
+data/sync_test/
+data/*/Old_exp1/
+results/exp1_simple_old/
+results_real/
+suryadeepsinh.zip
+prem.zip
+tanuj.zip
+export_zips/
