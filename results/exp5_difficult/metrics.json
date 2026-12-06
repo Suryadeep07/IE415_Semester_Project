@@ -1,0 +1,30 @@
+{
+  "keyframes": 200,
+  "observations": 111,
+  "unique_markers_mapped": 8,
+  "keyframes_with_detection": 0.555,
+  "path_length_estimated_m": 10.250870759906643,
+  "graph_error_before": 565.1430124762255,
+  "graph_error_after": 75.93824226324091,
+  "runtime_s": 6.674285625107586,
+  "processing_fps": 29.965753825043425,
+  "imu_stream_used": true,
+  "t_offset_s": 0.687,
+  "relocalization": null,
+  "imu_dead_reckoning_endpoint_drift_m": 71.833114741898,
+  "loop_gap_baseline_m": 0.7249241347781157,
+  "loop_gap_fused_m": 0.3653235098914171,
+  "marker_pair_error": {
+    "mean_abs_m": 0.3963984791362226,
+    "max_abs_m": 0.6667310142636252,
+    "per_pair": {
+      "0-1": -0.3586522593079695,
+      "1-2": -0.6667310142636252,
+      "2-3": -0.4634503569834285,
+      "3-4": -0.5060405613928223,
+      "4-5": 0.22523160908597095,
+      "5-6": -0.15079658765678539,
+      "6-7": 0.4038869652629564
+    }
+  }
+}
